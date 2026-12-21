@@ -8,11 +8,13 @@ A lightweight, responsive app launcher hub built with semantic HTML, modern CSS,
 2. **SEO Tech Audit** — `https://seo-tech-audit.vercel.app/`
 3. **Daily Tracker** — `https://daily-tracker-six-lemon.vercel.app/`
 4. **Search Discover Fetch** — `https://search-discover-fetch.vercel.app/`
+5. **FrogSpider SEO** — `https://frogspider-seo.ai.studio/`
+6. **JNM Articles Feed** — `https://jnm-authors-social.vercel.app/`
 
 ## Features
 
 - **Category Filtering & Live Search:** Switch between *All Apps*, *SEO Suite*, and *Productivity*, or press `/` to filter immediately.
-- **Keyboard Launchers:** Press `1`, `2`, `3`, or `4` anywhere on the page to open the corresponding app in a new tab.
+- **Keyboard Launchers:** Press `1`–`6` anywhere on the page to open the corresponding app in a new tab.
 - **One-Click URL Copy:** Copy any app URL directly to your clipboard with toast confirmation.
 - **Dark & Light Theme:** Defaults to a sleek dark mode with persistent `localStorage` theme switching.
 

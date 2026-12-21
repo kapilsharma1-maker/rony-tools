@@ -8,223 +8,191 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="grid-overlay"></div>
-  </div>
-
   <div class="container">
     <header class="header">
-      <div class="header-top">
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          <span>4 Active Apps</span>
-        </div>
-        <button id="themeToggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme (T)">
-          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
+      <div class="brand">
+        <svg class="brand-logo" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#4f46e5" />
+          <rect x="7" y="7" width="7.5" height="7.5" rx="2" fill="#ffffff" />
+          <rect x="17.5" y="7" width="7.5" height="7.5" rx="2" fill="#ffffff" fill-opacity="0.65" />
+          <rect x="7" y="17.5" width="7.5" height="7.5" rx="2" fill="#ffffff" fill-opacity="0.65" />
+          <rect x="17.5" y="17.5" width="7.5" height="7.5" rx="2" fill="#ffffff" />
+        </svg>
+        <h1 class="title">Workspace</h1>
       </div>
 
-      <h1 class="title">Command Center</h1>
-      <p class="subtitle">Quick-access touchpoints for your SEO toolkit and daily workflow.</p>
-
-      <div class="controls-bar">
-        <div class="filter-tabs" role="tablist" aria-label="Filter applications">
-          <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All Apps</button>
-          <button class="tab-btn" data-filter="seo" role="tab" aria-selected="false">SEO Suite</button>
-          <button class="tab-btn" data-filter="productivity" role="tab" aria-selected="false">Productivity</button>
-        </div>
-
-        <div class="search-wrapper">
-          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="searchInput" class="search-input" placeholder="Filter apps... (Press /)" aria-label="Filter apps" />
-        </div>
-      </div>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
     </header>
 
-    <main id="appsGrid" class="apps-grid">
-      <!-- App 1 -->
-      <article class="app-card" data-category="seo" data-keywords="seo keyword url generator ai studio slugs">
-        <div class="card-glow"></div>
-        <div class="card-header">
-          <div class="app-icon icon-indigo">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-            </svg>
-          </div>
-          <div class="card-actions">
-            <span class="badge">SEO &bull; AI</span>
-            <button class="copy-btn" data-url="https://seo-keyword-url-generator.ai.studio/" aria-label="Copy URL" title="Copy URL">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
+    <main class="apps-grid" aria-label="Workspace applications">
+      <!-- SEO Keyword & URL Generator -->
+      <a href="https://seo-keyword-url-generator.ai.studio/" target="_blank" rel="noopener noreferrer" class="app-link">
+        <span class="app-logo" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <rect width="44" height="44" rx="11" fill="url(#logo-indigo)" />
+            <path d="M17.5 26.5L26.5 17.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M21 14.5L23.2 12.3a4.6 4.6 0 0 1 6.5 6.5L27.5 21" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M23 29.5L20.8 31.7a4.6 4.6 0 0 1-6.5-6.5L16.5 23" stroke="#e0e7ff" stroke-width="2.4" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="logo-indigo" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1" />
+                <stop offset="1" stop-color="#4338ca" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="app-info">
+          <span class="app-title">SEO Keyword &amp; URL</span>
+          <span class="app-meta">Slug &amp; keyword generator</span>
+        </span>
+        <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="8 7 17 7 17 16"></polyline>
+        </svg>
+      </a>
 
-        <a href="https://seo-keyword-url-generator.ai.studio/" target="_blank" rel="noopener noreferrer" class="card-link-overlay" aria-label="Open SEO Keyword & URL Generator">
-          <h2 class="app-title">SEO Keyword &amp; URL Generator</h2>
-          <p class="app-desc">Generate search-optimized URL slugs, keyword clusters, and clean permalink structures powered by AI Studio.</p>
-          <div class="card-footer">
-            <span class="domain-text">seo-keyword-url-generator.ai.studio</span>
-            <span class="launch-cta">
-              Launch <kbd>1</kbd>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </div>
-        </a>
-      </article>
+      <!-- SEO Tech Audit -->
+      <a href="https://seo-tech-audit.vercel.app/" target="_blank" rel="noopener noreferrer" class="app-link">
+        <span class="app-logo" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <rect width="44" height="44" rx="11" fill="url(#logo-emerald)" />
+            <path d="M22 10.5L31 14v7.2c0 5.6-3.8 10.7-9 12.3-5.2-1.6-9-6.7-9-12.3V14l9-3.5z" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+            <path d="M17.5 22.2h2.2l1.6-3.7 2 7 1.7-3.3h1.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="logo-emerald" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10b981" />
+                <stop offset="1" stop-color="#047857" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="app-info">
+          <span class="app-title">SEO Tech Audit</span>
+          <span class="app-meta">Technical site diagnostics</span>
+        </span>
+        <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="8 7 17 7 17 16"></polyline>
+        </svg>
+      </a>
 
-      <!-- App 2 -->
-      <article class="app-card" data-category="seo" data-keywords="seo tech audit technical site health performance">
-        <div class="card-glow"></div>
-        <div class="card-header">
-          <div class="app-icon icon-emerald">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-            </svg>
-          </div>
-          <div class="card-actions">
-            <span class="badge">SEO &bull; Audit</span>
-            <button class="copy-btn" data-url="https://seo-tech-audit.vercel.app/" aria-label="Copy URL" title="Copy URL">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
+      <!-- Daily Tracker -->
+      <a href="https://daily-tracker-six-lemon.vercel.app/" target="_blank" rel="noopener noreferrer" class="app-link">
+        <span class="app-logo" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <rect width="44" height="44" rx="11" fill="url(#logo-amber)" />
+            <rect x="12" y="12" width="20" height="20" rx="5" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-width="2" />
+            <path d="M16.5 22.2l3.6 3.6 7.4-7.6" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="logo-amber" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f59e0b" />
+                <stop offset="1" stop-color="#d97706" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="app-info">
+          <span class="app-title">Daily Tracker</span>
+          <span class="app-meta">Tasks &amp; daily habits</span>
+        </span>
+        <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="8 7 17 7 17 16"></polyline>
+        </svg>
+      </a>
 
-        <a href="https://seo-tech-audit.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link-overlay" aria-label="Open SEO Tech Audit">
-          <h2 class="app-title">SEO Tech Audit</h2>
-          <p class="app-desc">Run comprehensive technical SEO diagnostics, inspect metadata health, and uncover crawlability issues.</p>
-          <div class="card-footer">
-            <span class="domain-text">seo-tech-audit.vercel.app</span>
-            <span class="launch-cta">
-              Launch <kbd>2</kbd>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </div>
-        </a>
-      </article>
+      <!-- Search Discover Fetch -->
+      <a href="https://search-discover-fetch.vercel.app/" target="_blank" rel="noopener noreferrer" class="app-link">
+        <span class="app-logo" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <rect width="44" height="44" rx="11" fill="url(#logo-sky)" />
+            <circle cx="20.5" cy="20.5" r="7.5" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-width="2.3" />
+            <path d="M26 26l5.5 5.5" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M20.5 17.3v6.4M17.3 20.5h6.4" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="logo-sky" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0ea5e9" />
+                <stop offset="1" stop-color="#0369a1" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="app-info">
+          <span class="app-title">Search Discover Fetch</span>
+          <span class="app-meta">Search &amp; indexing signals</span>
+        </span>
+        <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="8 7 17 7 17 16"></polyline>
+        </svg>
+      </a>
 
-      <!-- App 3 -->
-      <article class="app-card" data-category="productivity" data-keywords="daily tracker habits tasks routine productivity lemon">
-        <div class="card-glow"></div>
-        <div class="card-header">
-          <div class="app-icon icon-amber">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 11l3 3L22 4"></path>
-              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-            </svg>
-          </div>
-          <div class="card-actions">
-            <span class="badge">Productivity</span>
-            <button class="copy-btn" data-url="https://daily-tracker-six-lemon.vercel.app/" aria-label="Copy URL" title="Copy URL">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
+      <!-- FrogSpider SEO -->
+      <a href="https://frogspider-seo.ai.studio/" target="_blank" rel="noopener noreferrer" class="app-link">
+        <span class="app-logo" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <rect width="44" height="44" rx="11" fill="url(#logo-violet)" />
+            <circle cx="22" cy="23.5" r="4.5" fill="#ffffff" />
+            <circle cx="22" cy="15.5" r="2.6" fill="#e9d5ff" />
+            <path d="M17.8 21.5L13 17.5M17.5 23.5H11.5M18 25.8L13.5 30" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+            <path d="M26.2 21.5L31 17.5M26.5 23.5H32.5M26 25.8L30.5 30" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="logo-violet" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8b5cf6" />
+                <stop offset="1" stop-color="#6d28d9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="app-info">
+          <span class="app-title">FrogSpider SEO</span>
+          <span class="app-meta">SEO web crawler</span>
+        </span>
+        <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="8 7 17 7 17 16"></polyline>
+        </svg>
+      </a>
 
-        <a href="https://daily-tracker-six-lemon.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link-overlay" aria-label="Open Daily Tracker">
-          <h2 class="app-title">Daily Tracker</h2>
-          <p class="app-desc">Monitor daily priorities, track recurring habits, and keep momentum across your everyday tasks.</p>
-          <div class="card-footer">
-            <span class="domain-text">daily-tracker-six-lemon.vercel.app</span>
-            <span class="launch-cta">
-              Launch <kbd>3</kbd>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </div>
-        </a>
-      </article>
-
-      <!-- App 4 -->
-      <article class="app-card" data-category="seo" data-keywords="search discover fetch serp indexing google">
-        <div class="card-glow"></div>
-        <div class="card-header">
-          <div class="app-icon icon-sky">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              <path d="M11 8v6"></path>
-              <path d="M8 11h6"></path>
-            </svg>
-          </div>
-          <div class="card-actions">
-            <span class="badge">SEO &bull; Discovery</span>
-            <button class="copy-btn" data-url="https://search-discover-fetch.vercel.app/" aria-label="Copy URL" title="Copy URL">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <a href="https://search-discover-fetch.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-link-overlay" aria-label="Open Search Discover Fetch">
-          <h2 class="app-title">Search Discover Fetch</h2>
-          <p class="app-desc">Fetch live search signals, analyze discoverability patterns, and inspect indexed page endpoints.</p>
-          <div class="card-footer">
-            <span class="domain-text">search-discover-fetch.vercel.app</span>
-            <span class="launch-cta">
-              Launch <kbd>4</kbd>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </div>
-        </a>
-      </article>
+      <!-- JNM Articles Feed -->
+      <a href="https://jnm-authors-social.vercel.app/" target="_blank" rel="noopener noreferrer" class="app-link">
+        <span class="app-logo" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <rect width="44" height="44" rx="11" fill="url(#logo-rose)" />
+            <rect x="11.5" y="12" width="21" height="20" rx="4" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-width="2" />
+            <rect x="15.5" y="16" width="13" height="4.5" rx="1.2" fill="#ffffff" />
+            <path d="M15.5 24h8.5M15.5 27.5h13" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="logo-rose" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f43f5e" />
+                <stop offset="1" stop-color="#be123c" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="app-info">
+          <span class="app-title">JNM Articles Feed</span>
+          <span class="app-meta">Articles &amp; author feed</span>
+        </span>
+        <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="8 7 17 7 17 16"></polyline>
+        </svg>
+      </a>
     </main>
-
-    <div id="emptyState" class="empty-state hidden">
-      <p>No matching applications found.</p>
-      <button id="resetSearchBtn" class="reset-btn">Reset filters</button>
-    </div>
-
-    <footer class="footer">
-      <p>Tip: Press <kbd>1</kbd>–<kbd>4</kbd> to launch an app directly, or <kbd>/</kbd> to search.</p>
-    </footer>
   </div>
-
-  <div id="toast" class="toast" role="status" aria-live="polite">Link copied to clipboard</div>
 
   <script src="script.js"></script>
 </body>
